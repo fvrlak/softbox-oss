@@ -1,0 +1,127 @@
+.voice-control {
+  display: none;
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 15;
+  max-width: calc(100vw - 48px);
+  font-family: var(--font-sans);
+  color: #e8e9ed;
+}
+.voice-control__bar {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  border: 1px solid #ffffff24;
+  border-radius: 99px;
+  padding: 4px;
+  background: #16171df2;
+  box-shadow: 0 8px 30px #0005;
+}
+.voice-control button {
+  cursor: pointer;
+}
+.voice-control button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+.voice-control button:focus-visible,
+.voice-control input:focus-visible {
+  outline: 2px solid #4dddef;
+  outline-offset: 3px;
+}
+.voice-control__bar button {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  border-radius: 99px;
+}
+.voice-control__bar button:hover {
+  background: #ffffff0d;
+}
+.voice-control__bar .voice-control__mic {
+  padding-inline: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  touch-action: none;
+  user-select: none;
+}
+.voice-control__bar .is-listening {
+  background: #123840;
+  color: #77eaff;
+}
+.voice-control__panel {
+  width: 340px;
+  max-width: 100%;
+  margin-bottom: 12px;
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid #ffffff24;
+  background: #16171df7;
+  box-shadow: 0 16px 50px #0007;
+}
+.voice-control__heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+.voice-control__hint,
+.voice-control__message {
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 12px;
+  color: #c2c7d1;
+}
+.voice-control__panel form {
+  margin-top: 14px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.voice-control__panel input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  background: #0003;
+  padding: 10px;
+  font-size: 13px;
+}
+.voice-control__panel button[type="submit"] {
+  border-radius: 7px;
+  padding: 7px 10px;
+  font-size: 12px;
+  background: #ffffff12;
+}
+.voice-control__privacy {
+  margin-top: 12px;
+  font-size: 10px;
+  line-height: 1.4;
+  color: #858d9b;
+}
+@media (max-width: 640px) {
+  .voice-control {
+    bottom: 16px;
+    left: 16px;
+    max-width: calc(100vw - 32px);
+  }
+  .voice-control__mic span {
+    display: none;
+  }
+  .voice-control--app {
+    top: 16px;
+    bottom: auto;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
+  .voice-control--app .voice-control__panel {
+    margin-top: 12px;
+    margin-bottom: 0;
+    max-height: calc(100dvh - 160px);
+    overflow-y: auto;
+  }
+}

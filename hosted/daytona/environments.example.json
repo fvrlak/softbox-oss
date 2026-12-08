@@ -1,0 +1,16 @@
+{
+  "staging": {
+    "sandboxId": "REPLACE_STAGING_SANDBOX_ID",
+    "convexUrl": "https://replace-staging.convex.cloud",
+    "domain": "staging.softbox.ai",
+    "vercelProjectId": "REPLACE_SHARED_VERCEL_PROJECT",
+    "workosClientId": "REPLACE_STAGING_WORKOS_CLIENT"
+  },
+  "production": {
+    "sandboxId": "REPLACE_PRODUCTION_SANDBOX_ID",
+    "convexUrl": "https://replace-production.convex.cloud",
+    "domain": "app.softbox.ai",
+    "vercelProjectId": "REPLACE_SHARED_VERCEL_PROJECT",
+    "workosClientId": "REPLACE_PRODUCTION_WORKOS_CLIENT"
+  }
+}

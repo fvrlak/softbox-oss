@@ -1,0 +1,33 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "noEmit": true,
+    "tsBuildInfoFile": "../node_modules/.cache/tsconfig.worker.tsbuildinfo",
+    "baseUrl": ".",
+    "lib": [
+      "ES2022",
+      "DOM"
+    ],
+    "types": [
+      "node"
+    ]
+  },
+  "include": [
+    "src",
+    "test",
+    "scripts",
+    "../hosted/daytona/deploy.ts",
+    "../hosted/daytona/release*.ts",
+    "../hosted/daytona/stagingPlan.ts",
+    "../hosted/daytona/planStaging.ts",
+    "../hosted/daytona/control.ts",
+    "../api",
+    "../convex/**/*.ts",
+    "../hosted/daytona/deployRequest.ts",
+    "../fixtures/sqlite-notes/server/**/*.ts",
+    "../starters/react-sqlite/server/**/*.ts",
+    "../hosted/runner/prepareStarters.ts",
+    "../hosted/runner/checkOpenCodeTerminal.ts"
+  ]
+}

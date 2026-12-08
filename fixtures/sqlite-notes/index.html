@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SQLite development fixture</title>
+  </head>
+  <body>
+    <main>
+      <h1>Save a note</h1>
+      <p id="status" role="status">Connecting…</p>
+      <p>Saved on this development machine.</p>
+      <form>
+        <label for="note">Note</label
+        ><input id="note" name="note" required maxlength="2000" /><button>
+          Save
+        </button>
+      </form>
+      <p id="error" role="alert"></p>
+      <ul id="notes"></ul>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

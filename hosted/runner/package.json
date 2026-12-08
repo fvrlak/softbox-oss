@@ -1,0 +1,29 @@
+{
+  "name": "@softbox/runner-runtime",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.17.1",
+  "dependencies": {
+    "@anthropic-ai/claude-code": "2.1.282",
+    "@openai/codex": "0.164.0",
+    "@tailwindcss/postcss": "4.2.1",
+    "@xterm/addon-serialize": "0.14.0",
+    "@xterm/headless": "6.0.0",
+    "convex": "1.33.1",
+    "dotenv": "17.3.1",
+    "esbuild": "0.27.4",
+    "jose": "6.2.2",
+    "opencode-ai": "1.18.32",
+    "postcss": "8.5.8",
+    "smol-toml": "1.9.1",
+    "ws": "8.22.0",
+    "zod": "4.3.6"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@anthropic-ai/claude-code",
+      "opencode-ai",
+      "esbuild"
+    ]
+  }
+}

@@ -1,0 +1,637 @@
+.softbox-dock {
+  width: min(400px, calc(100vw - 32px));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  color: #e2e8f0;
+  font-size: 13px;
+  pointer-events: auto;
+}
+.softbox-dock button {
+  cursor: pointer;
+}
+.softbox-dock button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+.softbox-dock button:focus-visible {
+  outline: 2px solid #a5d8dc;
+  outline-offset: 3px;
+}
+.dock-surface {
+  background: rgba(16, 19, 23, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 12px 48px #0006;
+  backdrop-filter: blur(24px);
+}
+.dock-window {
+  position: relative;
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.softbox-dock[data-chat-open="true"] .dock-window {
+  height: min(580px, calc(100dvh - 48px));
+}
+.dock-chat {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.dock-chat[hidden] {
+  display: none;
+}
+.dock-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid #ffffff0c;
+  flex-shrink: 0;
+}
+.dock-chat-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.dock-codex-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #ffffff10;
+  border-radius: 11px;
+  color: #b5dadd;
+  background: #ffffff05;
+}
+.dock-header h2,
+.dock-popover h2 {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0;
+}
+.dock-app-name {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: #8b95a4;
+  font-size: 11px;
+  margin-top: 2px;
+}
+.dock-app-name:hover {
+  color: #e2e8f0;
+}
+.dock-icon-button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  color: #8792a1;
+}
+.dock-icon-button:hover {
+  background: #ffffff0c;
+  color: #fff;
+}
+.dock-transcript {
+  flex: 1;
+  min-height: 0;
+}
+.dock-welcome {
+  padding: 24px 2px 8px;
+}
+.dock-welcome-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 16px;
+  border: 1px solid #ffffff0d;
+  border-radius: 14px;
+  background: #ffffff04;
+  color: #a6c9ce;
+}
+.dock-welcome h3 {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.3px;
+  margin: 0 0 7px;
+  color: #edf0f3;
+}
+.dock-welcome p {
+  color: #84909e;
+  margin: 0;
+  font-size: 12px;
+}
+.dock-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 22px;
+}
+.dock-suggestions button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 9px;
+  background: #ffffff04;
+  border: 1px solid #ffffff10;
+  padding: 7px 10px;
+  color: #b8c0cb;
+  font-size: 11px;
+  transition: background 0.15s;
+}
+.dock-suggestions button:hover {
+  background: #ffffff0b;
+  color: #e2f2f3;
+}
+.dock-working {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #8896a6;
+  font-size: 11px;
+}
+.dock-composer {
+  margin: 0 12px 10px;
+  padding-top: 8px;
+  flex-shrink: 0;
+  max-height: 45%;
+  overflow-y: auto;
+}
+.dock-input-wrap {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  border: 1px solid #ffffff13;
+  background: #ffffff05;
+  border-radius: 13px;
+  padding: 9px;
+}
+.dock-input-wrap:focus-within {
+  border-color: #9bcbd480;
+  box-shadow: 0 0 0 2px #9bcbd414;
+}
+.dock-input-wrap textarea {
+  min-width: 0;
+  flex: 1;
+  min-height: 34px;
+  max-height: 128px;
+  padding: 7px 2px 3px;
+  resize: none;
+  color: #e2e8f0;
+  line-height: 20px;
+  font-size: 12px;
+  font-family: var(--font-sans);
+  outline: none;
+  background: transparent;
+}
+.dock-input-wrap textarea::placeholder {
+  color: #788594;
+}
+.dock-send {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  flex-shrink: 0;
+  background: #c5e1dd;
+  color: #172c29;
+  transition: background 0.15s;
+}
+.dock-send:hover:enabled {
+  background: #d8f3ef;
+}
+.dock-send:disabled {
+  background: #ffffff0c;
+  color: #839097;
+}
+.dock-composer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 3px 0;
+  font-size: 9px;
+  color: #7a8696;
+}
+.dock-selection {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 5px 8px;
+  margin-bottom: 7px;
+  color: #bddbdc;
+  font-size: 11px;
+  background: #a5d8dc10;
+  border-radius: 7px;
+}
+.dock-selection button {
+  padding: 2px;
+}
+.dock-send-error {
+  color: #fda4af;
+  font-size: 12px;
+  margin: 0 0 8px;
+  overflow-wrap: anywhere;
+}
+.dock-controls {
+  flex-shrink: 0;
+  width: 100%;
+  justify-content: space-between;
+  border-top: 1px solid #ffffff0c;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  border-radius: 0;
+  padding: 8px;
+}
+.dock-controls > button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  border-radius: 11px;
+  padding: 0 12px;
+  color: #98a3b2;
+  font-size: 12px;
+  font-weight: 500;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.dock-controls > button:hover {
+  background: #ffffff08;
+  color: #dce4ee;
+}
+.dock-controls > button[aria-expanded="true"] {
+  background: #ffffff0e;
+  color: #e8edef;
+}
+.dock-controls > button[data-active="true"] {
+  color: #b6e2e6;
+}
+.dock-chat-icon {
+  display: inline-flex;
+  position: relative;
+}
+.dock-unread {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 6px;
+  height: 6px;
+  background: #b5e4da;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #101317;
+}
+.dock-count {
+  color: #b6e2e6;
+  font-size: 10px;
+}
+.dock-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #a4aebb;
+}
+.dock-status.is-completed {
+  color: #9fd9bf;
+}
+.dock-status.is-running,
+.dock-status.is-pending {
+  color: #e2c68a;
+}
+.dock-status.is-failed {
+  color: #f3a0ac;
+}
+.dock-status-badge {
+  border-radius: 5px;
+  padding: 3px 5px;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  background: #ffffff05;
+}
+.dock-status-badge.is-completed {
+  background: #80dab710;
+}
+.dock-status-badge.is-failed {
+  background: #fb718510;
+}
+.dock-popover {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  width: 100%;
+  padding: 9px;
+}
+.dock-popover-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 7px 12px;
+}
+.dock-popover-heading > span {
+  color: #7f8b9b;
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dock-tool-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.dock-tool-group button,
+.dock-menu-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 11px 9px;
+  border-radius: 10px;
+  color: #c7d0dc;
+}
+.dock-tool-group button:hover,
+.dock-menu-row:hover,
+.dock-run:hover {
+  background: #ffffff06;
+}
+.dock-tool-group button[aria-pressed="true"] {
+  background: #8bd4db0e;
+  color: #b6e2e6;
+}
+.dock-tool-group button > span,
+.dock-menu-row > span {
+  flex: 1;
+}
+.dock-tool-group small,
+.dock-menu-row small {
+  display: block;
+  font-size: 11px;
+  color: #7f8b9b;
+  margin-top: 3px;
+}
+.dock-menu-row b {
+  font-size: 11px;
+  font-weight: 500;
+  color: #94a3b8;
+}
+.dock-popover-divider {
+  border-top: 1px solid #ffffff0a;
+  margin: 6px 0;
+}
+.dock-run {
+  display: block;
+  width: 100%;
+  padding: 10px 9px;
+  border-radius: 10px;
+  text-align: left;
+}
+.dock-run-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.dock-run-heading > span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  color: #8b97a7;
+}
+.dock-progress-track {
+  display: block;
+  height: 3px;
+  background: #ffffff0a;
+  border-radius: 4px;
+  margin: 12px 0 10px;
+  overflow: hidden;
+}
+.dock-progress-track > span {
+  display: block;
+  height: 100%;
+  background: #8dbfb0;
+  border-radius: inherit;
+}
+.dock-run > small {
+  display: block;
+  color: #8794a3;
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dock-no-runs {
+  color: #8794a3;
+  padding: 10px;
+  font-size: 12px;
+}
+.dock-selection-hint {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 12px;
+  background: #14272bf5;
+  border: 1px solid #a5d8dc30;
+  border-radius: 12px;
+  font-size: 11px;
+  color: #b6e2e6;
+}
+.dock-selection-hint button {
+  white-space: nowrap;
+  color: #e3f6f5;
+  font-weight: 600;
+}
+@media (max-width: 420px) {
+  .dock-controls > button {
+    padding: 0 9px;
+    gap: 6px;
+  }
+  .dock-composer-footer {
+    font-size: 8px;
+  }
+}
+@media (max-height: 500px) {
+  .dock-header {
+    padding: 8px 12px;
+  }
+  .softbox-dock[data-chat-open="true"] .dock-window {
+    height: calc(100dvh - 32px);
+  }
+  .dock-composer-footer {
+    display: none;
+  }
+}
+
+/* A single mounted panel changes geometry; the conversation is never reparented. */
+.dock-chat {
+  position: relative;
+}
+.dock-header-actions {
+  display: flex;
+  gap: 4px;
+}
+.softbox-dock:not([data-chat-position="floating"])[data-chat-open="true"] .dock-window {
+  position: fixed;
+  z-index: 12;
+  border-radius: 0;
+  max-width: 100vw;
+}
+.softbox-dock[data-chat-position="right"][data-chat-open="true"] .dock-window {
+  inset: 0 0 0 auto;
+  width: var(--chat-panel-size);
+  height: 100dvh;
+}
+.softbox-dock[data-chat-position="left"][data-chat-open="true"] .dock-window {
+  inset: 0 auto 0 0;
+  width: var(--chat-panel-size);
+  height: 100dvh;
+}
+.softbox-dock[data-chat-position="bottom"][data-chat-open="true"] .dock-window {
+  inset: auto 0 0 0;
+  width: 100vw;
+  height: var(--chat-panel-size);
+}
+.dock-controls > button {
+  min-width: 0;
+  padding: 0 7px;
+  gap: 4px;
+}
+.softbox-dock:not([data-chat-position="floating"]) .dock-status-badge {
+  display: none;
+}
+.chat-layout-picker {
+  position: absolute;
+  z-index: 14;
+  top: 58px;
+  right: 8px;
+  width: min(300px, calc(100% - 16px));
+  max-height: calc(100% - 76px);
+  overflow-y: auto;
+  padding: 14px;
+  border: 1px solid #ffffff24;
+  border-radius: 12px;
+  background: #1b2028;
+  box-shadow: 0 12px 32px #0008;
+}
+.chat-layout-picker fieldset {
+  min-width: 0;
+  margin: 0 0 12px;
+}
+.chat-layout-picker fieldset:disabled {
+  opacity: 0.45;
+}
+.chat-layout-picker legend {
+  color: #cbd5e1;
+  font-size: 11px;
+  margin-bottom: 8px;
+}
+.chat-layout-options {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+.chat-layout-options.modes {
+  grid-template-columns: repeat(2, 1fr);
+}
+.chat-layout-options label {
+  position: relative;
+  cursor: pointer;
+}
+.chat-layout-options input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.chat-layout-options span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 3px;
+  border: 1px solid #ffffff18;
+  border-radius: 7px;
+  color: #aeb9c8;
+  font-size: 10px;
+}
+.chat-layout-options input:checked + span {
+  background: #a5d8dc18;
+  border-color: #a5d8dc80;
+  color: #d5eef0;
+}
+.chat-layout-options input:focus-visible + span {
+  outline: 2px solid #a5d8dc;
+  outline-offset: 2px;
+}
+.chat-layout-picker p {
+  color: #a4b0bf;
+  font-size: 11px;
+  line-height: 1.5;
+  margin: 0;
+}
+.chat-resize-handle {
+  position: absolute;
+  z-index: 15;
+  touch-action: none;
+  user-select: none;
+}
+.chat-resize-handle::after {
+  content: "";
+  position: absolute;
+  background: transparent;
+  transition: background 0.15s;
+}
+.chat-resize-handle:hover::after,
+.chat-resize-handle:focus-visible::after {
+  background: #a5d8dc;
+}
+.softbox-dock[data-chat-position="right"] .chat-resize-handle {
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 7px;
+  cursor: col-resize;
+}
+.softbox-dock[data-chat-position="left"] .chat-resize-handle {
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 7px;
+  cursor: col-resize;
+}
+.softbox-dock[data-chat-position="bottom"] .chat-resize-handle {
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 7px;
+  cursor: row-resize;
+}
+.chat-resize-handle[aria-orientation="vertical"]::after {
+  width: 2px;
+  height: 100%;
+  left: 2px;
+}
+.chat-resize-handle[aria-orientation="horizontal"]::after {
+  height: 2px;
+  width: 100%;
+  top: 2px;
+}
+.chat-resize-shield {
+  position: fixed;
+  inset: 0;
+  z-index: 11;
+  cursor: grabbing;
+}

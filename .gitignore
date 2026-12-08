@@ -1,0 +1,58 @@
+node_modules
+.codex
+dist
+dist-*
+dist-shell
+coverage
+.tmp
+.softbox
+**/.softbox/
+apps/doom/DOOM-original.WAD
+.archive
+.convex
+.env.local
+.env
+.venv
+__pycache__/
+worker-runtime
+*.log
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite-journal
+.env.hosted
+
+# Per-environment operator credentials
+.env.staging
+.env.production
+.env.development.local
+
+*.png
+!starters/react-sqlite/src/assets/softbox-logo.png
+!shell/src/assets/softbox-mark.png
+!shell/src/paint-icon.png
+!public/desktop.png
+!public/desktop2.png
+!public/desktop6.png
+!public/favicons/softbox-favicon-staging.png
+!public/favicons/softbox-favicon-production.png
+
+# Generated during native and runtime builds
+public/release.json
+
+# Local Vercel project metadata and pulled environment files
+.vercel
+
+# App SQLite records and backup copies never belong in source control.
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.sqlite3
+*.sqlite3-*
+*.sbbackup
+
+# Ignore local credential overrides and keys.
+.env*
+!.env.example
+*.pem
+!hosted/runner/release-public-key.pem

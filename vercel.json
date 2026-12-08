@@ -1,0 +1,55 @@
+{
+  "buildCommand": "pnpm build:vercel",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "outputDirectory": "dist-shell",
+  "functions": {
+    "api/softbox.ts": {
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/auth/:path*",
+      "destination": "/api/softbox"
+    },
+    {
+      "source": "/api/session",
+      "destination": "/api/softbox"
+    },
+    {
+      "source": "/api/usage",
+      "destination": "/api/softbox"
+    },
+    {
+      "source": "/api/connections/:path*",
+      "destination": "/api/softbox"
+    },
+    {
+      "source": "/api/voice/:path*",
+      "destination": "/api/softbox"
+    },
+    {
+      "source": "/api/features/:path*",
+      "destination": "/api/softbox"
+    },
+    {
+      "source": "/api/codex-desktop/:path*",
+      "destination": "/api/softbox"
+    },
+    {
+      "source": "/__softbox/:path*",
+      "destination": "/api/softbox"
+    },
+    {
+      "source": "/artifacts/:path*",
+      "destination": "/api/softbox"
+    },
+    {
+      "source": "/healthz",
+      "destination": "/api/softbox"
+    }
+  ],
+  "git": {
+    "deploymentEnabled": false
+  }
+}

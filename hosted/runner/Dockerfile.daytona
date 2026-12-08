@@ -1,0 +1,6 @@
+FROM docker:28.3.3-dind@sha256:a56b3bdde89315ed2cc0e4906e582b5033d93bf20d9cb9510c2cdd4e7f7690b1
+RUN apk add --no-cache python3 && mv /usr/local/bin/dockerd /usr/local/bin/softbox-dockerd-binary
+COPY daytona-dockerd.sh /usr/local/bin/dockerd
+RUN chmod 755 /usr/local/bin/dockerd
+# Keep Docker's data on the persistent sandbox filesystem. No TCP daemon socket.
+ENTRYPOINT ["dockerd"]

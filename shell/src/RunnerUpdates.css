@@ -1,0 +1,47 @@
+.runner-updates .runner-update-status {
+  padding: 14px 16px;
+  border: 1px solid color-mix(in srgb, #409461 45%, var(--border));
+  border-radius: 8px;
+  background: color-mix(in srgb, #409461 10%, var(--background));
+}
+.runner-updates .runner-update-status p {
+  margin: 0;
+}
+.runner-update-status strong {
+  color: var(--foreground);
+}
+.runner-updates .runner-update-status p + p {
+  margin-top: 8px;
+}
+.runner-update-status[data-state="waiting"] {
+  border-color: color-mix(in srgb, #c79630 50%, var(--border));
+  background: color-mix(in srgb, #c79630 10%, var(--background));
+}
+.runner-update-status[data-state="waiting"] button {
+  margin-top: 12px;
+}
+.runner-update-status[data-state="failed"] {
+  border-color: color-mix(in srgb, var(--destructive) 50%, var(--border));
+  background: color-mix(in srgb, var(--destructive) 10%, var(--background));
+}
+.runner-update-status[data-state="working"] {
+  border-color: color-mix(in srgb, #508ddd 50%, var(--border));
+  background: color-mix(in srgb, #508ddd 10%, var(--background));
+}
+.runner-update-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.runner-update-heading svg {
+  flex-shrink: 0;
+}
+.runner-release-notes summary {
+  cursor: pointer;
+  width: fit-content;
+  padding: 4px 0;
+}
+.runner-release-notes summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}

@@ -1,0 +1,137 @@
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+}
+body {
+  background: #000;
+}
+.softbox-welcome {
+  --cyan: #50e7f3;
+  --muted: #94a4af;
+  box-sizing: border-box;
+  isolation: isolate;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 28px 32px;
+  overflow: clip;
+  color: #f5f7f8;
+  background: #000;
+  font:
+    16px/1.6 Arial,
+    Helvetica,
+    sans-serif;
+  color-scheme: dark;
+}
+.softbox-welcome *,
+.softbox-welcome *::before,
+.softbox-welcome *::after {
+  box-sizing: border-box;
+}
+.welcome-content {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 680px);
+  margin: auto;
+  padding: 64px 0 76px;
+  text-align: center;
+}
+.welcome-logo {
+  display: block;
+  width: min(100%, 460px);
+  height: auto;
+  margin: 0 auto 24px;
+}
+.welcome-version {
+  margin: -12px 0 0;
+  color: var(--muted);
+  font:
+    12px/1.7 ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+}
+.storage-status {
+  margin: 19px 0 23px;
+  font:
+    12px/1.7 ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+}
+.storage-status strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--cyan);
+  font-weight: 400;
+}
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 9px currentColor;
+}
+.storage-status[data-status="unavailable"] strong {
+  color: #ffc08c;
+}
+.storage-status[data-status="loading"] strong {
+  color: var(--muted);
+}
+.softbox-welcome button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+.start-button {
+  padding: 11px 26px;
+  border: 1px solid var(--cyan);
+  border-radius: 4px;
+  background: var(--cyan);
+  color: #06232c;
+  font:
+    600 12px/1.5 ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+  cursor: pointer;
+}
+.start-button:hover {
+  filter: brightness(1.12);
+}
+.start-help {
+  margin: 18px auto 0;
+  max-width: 320px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.softbox-welcome .retry-button {
+  padding: 0;
+  margin-left: 14px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: #dce8ee;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+@media (max-width: 600px) {
+  .softbox-welcome {
+    padding: 22px 20px;
+  }
+  .welcome-content {
+    padding: 48px 0 64px;
+  }
+  .welcome-logo {
+    width: min(100%, 390px);
+  }
+}

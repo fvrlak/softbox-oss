@@ -1,0 +1,108 @@
+.hosted-auth {
+  line-height: 1.5;
+  font-size: 14px;
+  border: 1px solid #30343b;
+}
+.hosted-auth-page {
+  max-width: 720px;
+  margin: 48px auto;
+  width: calc(100% - 32px);
+}
+.hosted-auth-menu[open] {
+  width: min(520px, calc(100vw - 40px));
+}
+.hosted-auth h1 {
+  font-size: 24px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+.hosted-auth p {
+  margin: 12px 0;
+  color: #b8c0cb;
+}
+.hosted-auth section + section {
+  border-top: 1px solid #30343b;
+  margin-top: 20px;
+  padding-top: 12px;
+}
+.hosted-auth form {
+  padding: 16px;
+  border: 1px solid #30343b;
+  border-radius: 10px;
+  margin-top: 16px;
+}
+.hosted-auth label {
+  display: block;
+  font-weight: 550;
+}
+.hosted-auth input,
+.hosted-auth select {
+  display: block;
+  width: 100%;
+  background: #191c21;
+  color: #f1f5f9;
+  border: 1px solid #505866;
+  border-radius: 7px;
+  padding: 10px 12px;
+  margin: 8px 0 12px;
+}
+.hosted-auth input::placeholder {
+  color: #a1aab8;
+}
+.hosted-auth button,
+.hosted-auth a {
+  display: inline-block;
+  border: 1px solid #505866;
+  background: #252c36;
+  color: #f1f5f9;
+  border-radius: 7px;
+  padding: 8px 12px;
+  margin: 4px 4px 4px 0;
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 550;
+}
+.hosted-auth button:hover:not(:disabled),
+.hosted-auth a:hover {
+  background: #344052;
+}
+.hosted-auth button:disabled,
+.hosted-auth select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.hosted-auth :focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 3px;
+}
+.hosted-auth summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.hosted-auth [role="status"]:empty {
+  display: none;
+}
+
+.hosted-setup__description {
+  max-width: 70ch;
+}
+
+.hosted-setup__button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-shadow: inherit;
+  cursor: pointer;
+}
+
+.hosted-setup__button:hover {
+  background: #15191d;
+  color: #e6e8ea;
+}

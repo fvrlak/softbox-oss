@@ -1,0 +1,99 @@
+name: Publish runner
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Immutable runner version (for example 7.0.0-phase7.1)
+        required: true
+        type: string
+  workflow_call:
+    inputs:
+      version:
+        required: true
+        type: string
+permissions:
+  contents: write
+  packages: write
+  actions: read
+concurrency:
+  group: softbox-runner-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/staging' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: ${{ github.ref == 'refs/heads/main' && 'production' || 'staging' }}
+    env:
+      SOFTBOX_RELEASE_ENVIRONMENT: ${{ github.ref == 'refs/heads/main' && 'production' || 'staging' }}
+      SOFTBOX_RUNNER_VERSION: ${{ inputs.version }}
+      SOFTBOX_RUNNER_RELEASE_PUBLIC_KEY: ${{ vars.SOFTBOX_RUNNER_RELEASE_PUBLIC_KEY }}
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.14.0
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm typecheck && pnpm test
+      - name: Find previously published immutable artifact
+        id: release
+        run: |
+          mkdir -p .softbox
+          node hosted/runner/findRelease.mjs
+      - name: Prepare new package
+        if: steps.release.outputs.build == 'true'
+        run: pnpm runner:package .softbox/runner-package
+      - uses: docker/setup-buildx-action@v3
+        if: steps.release.outputs.build == 'true'
+      - uses: docker/login-action@v3
+        if: steps.release.outputs.build == 'true'
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - name: Image names
+        run: |
+          repository=$(printf '%s' "$GITHUB_REPOSITORY" | tr '[:upper:]' '[:lower:]')
+          echo "RUNNER_IMAGE=ghcr.io/$repository-runner" >> "$GITHUB_ENV"
+          echo "TOOLCHAIN_IMAGE=ghcr.io/$repository-toolchain" >> "$GITHUB_ENV"
+      - uses: docker/build-push-action@v6
+        if: steps.release.outputs.build == 'true'
+        id: runner
+        with:
+          context: .softbox/runner-package
+          target: runner
+          platforms: linux/amd64
+          push: true
+          tags: ${{ env.RUNNER_IMAGE }}:${{ inputs.version }}
+      - uses: docker/build-push-action@v6
+        if: steps.release.outputs.build == 'true'
+        id: toolchain
+        with:
+          context: .softbox/runner-package
+          target: toolchain
+          platforms: linux/amd64
+          push: true
+          tags: ${{ env.TOOLCHAIN_IMAGE }}:${{ inputs.version }}
+      - name: Verify isolated OpenCode edit, build and preview handoff
+        if: steps.release.outputs.build == 'true'
+        run: sudo "$(command -v node)" --import tsx hosted/runner/checkOpenCodeTerminal.ts "$TOOLCHAIN_IMAGE@${{ steps.toolchain.outputs.digest }}"
+      - name: Sign or verify and advertise immutable release
+        run: node --import tsx hosted/runner/release.mjs
+        env:
+          SOFTBOX_RUNNER_RELEASE_PRIVATE_KEY: ${{ secrets.SOFTBOX_RUNNER_RELEASE_PRIVATE_KEY }}
+          CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}
+          RUNNER_DIGEST: ${{ steps.runner.outputs.digest }}
+          TOOLCHAIN_DIGEST: ${{ steps.toolchain.outputs.digest }}
+      - name: Retain signed staging artifact
+        if: github.ref == 'refs/heads/staging'
+        run: |
+          if ! gh release view "runner-v$SOFTBOX_RUNNER_VERSION" > /dev/null 2>&1; then
+            gh release create "runner-v$SOFTBOX_RUNNER_VERSION" .softbox/runner-release.json --target "$GITHUB_SHA" --prerelease --title "Runner $SOFTBOX_RUNNER_VERSION" --notes-file hosted/runner/RELEASE_NOTES.md
+          fi

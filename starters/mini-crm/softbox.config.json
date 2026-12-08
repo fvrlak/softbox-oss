@@ -1,0 +1,12 @@
+{
+  "appId": "app_starterminicrm",
+  "slug": "mini-crm",
+  "name": "Mini CRM",
+  "runtime": "react-vite",
+  "icon": "src/assets/desktop-icon.svg",
+  "backend": {
+    "contractVersion": 1,
+    "entry": "server/backend.ts",
+    "migrations": "migrations"
+  }
+}

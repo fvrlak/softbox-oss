@@ -1,0 +1,47 @@
+.codex-terminal {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  background: #101317;
+}
+.codex-terminal-screen {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 10px 8px;
+}
+.codex-terminal-status {
+  padding: 8px 12px;
+  color: #a8b3c2;
+  font-size: 12px;
+  border-bottom: 1px solid #ffffff0c;
+}
+.codex-terminal-status button {
+  margin-left: 8px;
+  color: #b5dadd;
+  text-decoration: underline;
+}
+.codex-terminal .xterm {
+  height: 100%;
+}
+.codex-terminal-attachments {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 10px;
+  color: #a8b3c2;
+  font-size: 11px;
+}
+.codex-terminal-attachments button {
+  display: inline-flex;
+  padding: 6px;
+  border: 1px solid #ffffff20;
+  border-radius: 6px;
+}
+.codex-terminal-attachments button:disabled { opacity: 0.4; }
+.codex-terminal-attachments [role="alert"] { color: #ffb4a6; }
+.codex-terminal-context { flex: none; padding: 8px 12px; font-size: 12px; border-bottom: 1px solid #ffffff15; color: #b5dadd; }
+.codex-terminal-context summary { cursor: pointer; }
+.codex-terminal-context pre { max-height: 160px; overflow: auto; white-space: pre-wrap; margin-top: 8px; font-size: 11px; }

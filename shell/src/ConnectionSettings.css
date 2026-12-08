@@ -1,0 +1,63 @@
+.connection-settings {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.connection-settings p {
+  margin: 12px 0;
+  color: var(--muted-foreground);
+}
+.connection-settings form {
+  padding: 16px;
+  border-radius: 8px;
+  margin-top: 16px;
+  background: color-mix(in srgb, var(--muted) 40%, transparent);
+}
+.connection-settings label {
+  display: block;
+  font-weight: 500;
+}
+.connection-settings input,
+.connection-settings textarea,
+.connection-settings select {
+  display: block;
+  width: 100%;
+  background: var(--secondary);
+  color: var(--foreground);
+  border: 0;
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin: 8px 0 12px;
+}
+.connection-settings button,
+.connection-settings a {
+  display: inline-block;
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+  border: 0;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin: 4px 4px 4px 0;
+  cursor: pointer;
+}
+.connection-settings button:hover:not(:disabled),
+.connection-settings a:hover {
+  background: var(--accent);
+}
+.connection-settings button:disabled,
+.connection-settings select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.connection-settings :focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+.connection-settings details {
+  margin: 12px 0;
+}
+.connection-settings summary {
+  cursor: pointer;
+}
+.connection-details code {
+  overflow-wrap: anywhere;
+}

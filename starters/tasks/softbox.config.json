@@ -1,0 +1,12 @@
+{
+  "appId": "app_startertasks",
+  "slug": "tasks",
+  "name": "Tasks",
+  "runtime": "react-vite",
+  "icon": "src/assets/desktop-icon.svg",
+  "backend": {
+    "contractVersion": 1,
+    "entry": "server/backend.ts",
+    "migrations": "migrations"
+  }
+}

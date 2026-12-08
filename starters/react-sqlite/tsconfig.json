@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "noEmit": true,
+    "tsBuildInfoFile": "../../node_modules/.cache/tsconfig.sqlite-starter.tsbuildinfo"
+  },
+  "include": ["src", "vite.config.ts"]
+}

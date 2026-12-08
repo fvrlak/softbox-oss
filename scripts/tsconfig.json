@@ -1,0 +1,34 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "noEmit": true,
+    "tsBuildInfoFile": "../node_modules/.cache/tsconfig.scripts.tsbuildinfo",
+    "lib": [
+      "ES2022"
+    ],
+    "types": [
+      "node"
+    ]
+  },
+  "include": [
+    "./**/*.ts",
+    "./**/*.tsx",
+    "../worker/src/appAgents.ts",
+    "../worker/src/appIdentity.ts",
+    "../worker/src/boxes.ts",
+    "../worker/src/config.ts",
+    "../worker/src/localMinio.ts",
+    "../worker/src/localDevelopment.ts",
+    "../worker/src/loadEnv.ts",
+    "../worker/src/shared/convexApi.ts",
+    "../worker/src/shared/liveApp.ts",
+    "../worker/src/templates.ts",
+    "../worker/src/deploymentEnvironment.ts",
+    "../worker/src/roots.ts",
+    "../worker/src/sqliteStarter.ts",
+    "../worker/src/appBackend/**/*.ts",
+    "../worker/src/hosted/runtimeLock.ts",
+    "../worker/src/machines/credential.ts"
+  ]
+}

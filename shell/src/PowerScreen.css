@@ -1,0 +1,183 @@
+.power-screen__shutdown-message {
+  color: #e8d5a3;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(22px, min(3.6vw, 6vh), 72px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  text-shadow: 0 0 2px #e8d5a340;
+  transform: translateY(-3vh);
+}
+
+.power-bios {
+  padding: clamp(20px, 5vw, 64px);
+  color: #a5acb6;
+  background: #080a0c;
+  font-family: "Lucida Console", "Courier New", monospace;
+  font-size: clamp(12px, 1.4vw, 18px);
+  font-weight: 700;
+  line-height: 1.25;
+  text-shadow: 0 0 3px #a5acb638;
+  -webkit-font-smoothing: auto;
+}
+
+.power-bios::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 2px,
+    #00000020 2px,
+    #00000020 3px
+  );
+}
+
+.power-bios__screen {
+  display: flex;
+  min-height: calc(100dvh - clamp(20px, 5vw, 64px) * 2);
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.power-bios__header {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.power-bios__logo {
+  color: #4dddef;
+  font-family: "Jersey 10", "Courier New", monospace;
+  font-size: clamp(30px, 5vw, 64px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  text-shadow:
+    -3px 0 #176683,
+    0 0 8px #4dddef45;
+}
+
+.power-bios__brand {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75ch;
+  min-width: 0;
+}
+
+.power-bios__mark {
+  width: 2em;
+  height: 2em;
+  flex: none;
+  filter: brightness(0) saturate(100%) invert(37%) sepia(98%) saturate(2111%)
+    hue-rotate(219deg) brightness(101%) contrast(101%);
+}
+
+.power-bios__identification {
+  margin: 2em 0;
+}
+
+.power-bios__identification p + p {
+  margin-top: 1em;
+}
+
+.power-bios__specs {
+  width: 100%;
+  margin-bottom: 2em;
+}
+
+.power-bios__specs .power-bios__row {
+  grid-template-columns: minmax(0, 22ch) minmax(0, 1fr);
+}
+
+.power-bios__post {
+  width: 100%;
+}
+
+.power-bios__entry {
+  margin-left: 1ch;
+}
+
+.power-bios__row {
+  display: grid;
+  grid-template-columns: minmax(0, 29ch) 1ch max-content;
+  gap: 1ch;
+  overflow-wrap: anywhere;
+}
+
+.power-bios__detail {
+  max-width: 80ch;
+  margin: 0.5em 0 1em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.power-bios__error {
+  color: #e7a49c;
+}
+
+.power-bios__halt {
+  margin-top: 1.5em;
+}
+
+.power-bios__cursor {
+  display: inline-block;
+  animation: power-bios-blink 1s steps(1, end) infinite;
+}
+
+.power-bios__footer {
+  margin-top: auto;
+  padding-top: 5em;
+}
+
+.power-bios__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1em 3ch;
+  margin: 1em 0;
+}
+
+.power-bios button:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 4px;
+}
+
+.power-bios__connections {
+  width: min(100%, 60ch);
+  padding: 1em;
+  border: 1px solid currentColor;
+  margin: 1em 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 400;
+  text-shadow: none;
+}
+
+.power-bios__connections .connection-settings p {
+  color: inherit;
+}
+
+@keyframes power-bios-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .power-bios__cursor {
+    animation: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .power-bios__header {
+    gap: 12px;
+  }
+  .power-bios__logo {
+    font-size: 26px;
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@shell/*": ["./shell/src/*"]
+    }
+  },
+  "files": [],
+  "references": [
+    { "path": "./scripts/tsconfig.json" },
+    { "path": "./shell/tsconfig.json" },
+    { "path": "./worker/tsconfig.json" },
+    { "path": "./fixtures/sqlite-notes/tsconfig.json" },
+    { "path": "./starters/react-sqlite/tsconfig.json" },
+    { "path": "./starters/tasks/tsconfig.json" },
+    { "path": "./starters/mini-crm/tsconfig.json" }
+  ]
+}

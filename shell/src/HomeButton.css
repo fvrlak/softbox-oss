@@ -1,0 +1,54 @@
+.home-settings-button > svg {
+  overflow: visible;
+  transition: scale 250ms ease-out;
+}
+.home-settings-button rect {
+  transform-origin: 512px 512px;
+  transition: rotate 250ms ease-out;
+}
+.home-settings-button rect:nth-child(1) {
+  --hover-turn: -8deg;
+}
+.home-settings-button rect:nth-child(2) {
+  --hover-turn: 3deg;
+}
+.home-settings-button rect:nth-child(3) {
+  --hover-turn: 6deg;
+}
+.home-settings-button rect:nth-child(4) {
+  --hover-turn: 9deg;
+}
+.home-settings-button rect:nth-child(5) {
+  --hover-turn: 12deg;
+}
+.home-settings-button:focus-visible > svg {
+  scale: 1.05;
+}
+.home-settings-button:focus-visible rect {
+  rotate: var(--hover-turn);
+}
+@media (hover: hover) {
+  .home-settings-button:hover > svg {
+    scale: 1.05;
+  }
+  .home-settings-button:hover rect {
+    rotate: var(--hover-turn);
+  }
+}
+/* Honor both the desktop preference and the operating system preference. */
+[data-softbox-reduced-motion="true"] .home-settings-button,
+[data-softbox-reduced-motion="true"] .home-settings-button > svg,
+[data-softbox-reduced-motion="true"] .home-settings-button rect {
+  transition: none;
+  scale: none;
+  rotate: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-settings-button,
+  .home-settings-button:is(:hover, :focus-visible) > svg,
+  .home-settings-button:is(:hover, :focus-visible) rect {
+    transition: none;
+    scale: none;
+    rotate: none;
+  }
+}
